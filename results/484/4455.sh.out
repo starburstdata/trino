@@ -1,0 +1,32 @@
+CREATE CATALOG
+CREATE SCHEMA
+CREATE TABLE: 1 row
+GRANT
+GRANT
+-- after GRANT ... WITH GRANT OPTION privileges:
+bob	SELECT	YES
+carol	SELECT	YES
+== Case A: REVOKE GRANT OPTION FOR SELECT FROM bob (expected: bob keeps SELECT, is_grantable NO)
+REVOKE
+== Case B: plain REVOKE SELECT FROM carol (expected: carol loses SELECT and grant option)
+REVOKE
+-- after revokes privileges:
+carol	SELECT	YES
+-- bob SELECT:
+ERROR: Access Denied: Cannot select from table a4_s4455.t
+
+-- carol SELECT:
+1
+== Case C: plain REVOKE again on carol, then GRANT without grant option + REVOKE GRANT OPTION FOR
+GRANT
+REVOKE
+-- after GRANT INSERT (no grant option) + REVOKE GRANT OPTION FOR INSERT (carol's SELECT also vanished: GRANT overwrote it) privileges:
+carol	INSERT	NO
+== Case D: GRANT SELECT then GRANT INSERT to dave (expected: dave has SELECT and INSERT)
+GRANT
+GRANT
+dave	INSERT	NO
+DROP TABLE
+DROP SCHEMA
+DROP CATALOG
+exit=0

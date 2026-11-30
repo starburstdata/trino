@@ -1,0 +1,67 @@
+         r1          |         r2          
+---------------------+---------------------
+  0.4722426377957353 |  0.9933416923536157 
+ 0.32525823964496003 | 0.48111229769651476 
+ 0.13414411556074557 |   0.620481321071566 
+(3 rows)
+ a |          r          
+---+---------------------
+ 1 | 0.01218465232956878 
+ 3 | 0.09432611831838433 
+ 2 |  0.9111658335405075 
+(3 rows)
+         r1         |         r2          
+--------------------+---------------------
+ 0.6775810214455502 |   0.371690891300155 
+ 0.5038916050946167 |   0.446117655284601 
+ 0.8667320299741221 | 0.44463367611821036 
+(3 rows)
+ a | c |         r          
+---+---+--------------------
+ 2 | 1 | 0.6143500935291809 
+ 1 | 2 | 0.6660828918734268 
+(2 rows)
+                                    Query Plan                                    
+----------------------------------------------------------------------------------
+ Trino version: 484-870-gebaa163                                                  
+ Fragment 0 [SINGLE]                                                              
+     Output layout: [expr_0, expr_1]                                              
+     Output partitioning: SINGLE []                                               
+     Output[columnNames = [r1, r2]]                                               
+     │   Layout: [expr_0:double, expr_1:double]                                   
+     │   Estimates: {rows: ? (?), cpu: 0, memory: 0B, network: 0B}                
+     │   r1 := expr_0                                                             
+     │   r2 := expr_1                                                             
+     └─ Project[]                                                                 
+        │   Layout: [expr_0:double, expr_1:double]                                
+        │   Estimates: {rows: ? (?), cpu: ?, memory: 0B, network: 0B}             
+        │   expr_0 := random()                                                    
+        │   expr_1 := random()                                                    
+        └─ Aggregate[type = FINAL, keys = [gid]]                                  
+           │   Layout: [gid:double]                                               
+           │   Estimates: {rows: ? (?), cpu: ?, memory: ?, network: 0B}           
+           └─ LocalExchange[partitioning = HASH, arguments = [gid::double]]       
+              │   Layout: [gid:double]                                            
+              │   Estimates: {rows: ? (?), cpu: ?, memory: 0B, network: 0B}       
+              └─ Aggregate[type = PARTIAL, keys = [gid]]                          
+                 │   Layout: [gid:double]                                         
+                 └─ Values[]                                                      
+                        Layout: [gid:double]                                      
+                        Estimates: {rows: ? (?), cpu: 0, memory: 0B, network: 0B} 
+                        (random())                                                
+                        (random())                                                
+                        (random())                                                
+                                                                                  
+                                                                                  
+(1 row)
+  k  |  c  
+-----+-----
+ 0.0 | 520 
+ 1.0 | 480 
+(2 rows)
+  k  |  c  
+-----+-----
+ 0.0 | 488 
+ 1.0 | 512 
+(2 rows)
+exit=0

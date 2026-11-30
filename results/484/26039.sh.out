@@ -1,0 +1,45 @@
+store: opensearchproject/opensearch:2.19.4     "number" : "2.19.4",
+CREATE CATALOG
+  a8_nested              projection_pushdown=true  request.body.place_timestamp >= TIMESTAMP '2025-06-18 21:00:00' ->  
+  a8_nested              projection_pushdown=true  request.body.order_id = 'o1'                                 ->  
+  a8_nested              projection_pushdown=false request.body.place_timestamp >= TIMESTAMP '2025-06-18 21:00:00' -> [o1] 
+  a8_nested              projection_pushdown=false request.body.order_id = 'o1'                                 -> [o1] 
+  a8_object              projection_pushdown=true  request.body.place_timestamp >= TIMESTAMP '2025-06-18 21:00:00' -> [o1] 
+  a8_object              projection_pushdown=true  request.body.order_id = 'o1'                                 -> [o1] 
+  a8_object              projection_pushdown=false request.body.place_timestamp >= TIMESTAMP '2025-06-18 21:00:00' -> [o1] 
+  a8_object              projection_pushdown=false request.body.order_id = 'o1'                                 -> [o1] 
+  a8_nested_noindex      projection_pushdown=true  request.body.place_timestamp >= TIMESTAMP '2025-06-18 21:00:00' ->  
+  a8_nested_noindex      projection_pushdown=true  request.body.order_id = 'o1'                                 ->  
+  a8_nested_noindex      projection_pushdown=false request.body.place_timestamp >= TIMESTAMP '2025-06-18 21:00:00' -> [o1] 
+  a8_nested_noindex      projection_pushdown=false request.body.order_id = 'o1'                                 -> [o1] 
+  plan: └─ TableScan[table = a8_os:SCAN:a8_nested]
+  plan: request_body_order_id := request.body.order_id::varchar
+  plan: request.body.place_timestamp::timestamp(3)
+  plan: :: [[2025-06-18 21:00:00.000, <max>)]
+  OpenSearch itself: plain range vs nested range on request.body.place_timestamp:
+{"count":0,"_shards":{"total":1,"successful":1,"skipped":0,"failed":0}}
+{"count":1,"_shards":{"total":1,"successful":1,"skipped":0,"failed":0}}
+DROP CATALOG
+store: opensearchproject/opensearch:1.3.20     "number" : "1.3.20",
+CREATE CATALOG
+  a8_nested              projection_pushdown=true  request.body.place_timestamp >= TIMESTAMP '2025-06-18 21:00:00' ->  
+  a8_nested              projection_pushdown=true  request.body.order_id = 'o1'                                 ->  
+  a8_nested              projection_pushdown=false request.body.place_timestamp >= TIMESTAMP '2025-06-18 21:00:00' -> [o1] 
+  a8_nested              projection_pushdown=false request.body.order_id = 'o1'                                 -> [o1] 
+  a8_object              projection_pushdown=true  request.body.place_timestamp >= TIMESTAMP '2025-06-18 21:00:00' -> [o1] 
+  a8_object              projection_pushdown=true  request.body.order_id = 'o1'                                 -> [o1] 
+  a8_object              projection_pushdown=false request.body.place_timestamp >= TIMESTAMP '2025-06-18 21:00:00' -> [o1] 
+  a8_object              projection_pushdown=false request.body.order_id = 'o1'                                 -> [o1] 
+  a8_nested_noindex      projection_pushdown=true  request.body.place_timestamp >= TIMESTAMP '2025-06-18 21:00:00' ->  
+  a8_nested_noindex      projection_pushdown=true  request.body.order_id = 'o1'                                 ->  
+  a8_nested_noindex      projection_pushdown=false request.body.place_timestamp >= TIMESTAMP '2025-06-18 21:00:00' -> [o1] 
+  a8_nested_noindex      projection_pushdown=false request.body.order_id = 'o1'                                 -> [o1] 
+  plan: └─ TableScan[table = a8_os:SCAN:a8_nested]
+  plan: request_body_order_id := request.body.order_id::varchar
+  plan: request.body.place_timestamp::timestamp(3)
+  plan: :: [[2025-06-18 21:00:00.000, <max>)]
+  OpenSearch itself: plain range vs nested range on request.body.place_timestamp:
+{"count":0,"_shards":{"total":1,"successful":1,"skipped":0,"failed":0}}
+{"count":1,"_shards":{"total":1,"successful":1,"skipped":0,"failed":0}}
+DROP CATALOG
+exit=0

@@ -1,0 +1,32 @@
+  eq  | in_list | in_subquery 
+------+---------+-------------
+ NULL | NULL    | true        
+(1 row)
+ row_eq | row_in_subquery 
+--------+-----------------
+ NULL   | true            
+(1 row)
+ eq_any 
+--------
+ true   
+(1 row)
+CREATE SCHEMA
+CREATE TABLE: 2 rows
+CREATE TABLE: 1 row
+ id |  eq  | in_subquery 
+----+------+-------------
+  1 | NULL | true        
+  2 | NULL | false       
+(2 rows)
+ where_in 
+----------
+        0 
+(1 row)
+ where_not_in 
+--------------
+            1 
+(1 row)
+DROP TABLE
+DROP TABLE
+DROP SCHEMA
+exit=0

@@ -1,0 +1,32 @@
+CREATE SCHEMA
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+   f   | alphabet 
+-------+----------
+ openx |     NULL 
+ openx |       12 
+ regex |     NULL 
+ regex |       12 
+(4 rows)
+ openx_nulls | openx_not_nulls 
+-------------+-----------------
+           1 |               1 
+(1 row)
+Query <query-id> failed: Failed to read file at local:///data/a6_json_hive/data.json
+Caused by: tools.jackson.core.exc.InputCoercionException: Current token (VALUE_STRING) not numeric, cannot use numeric value accessors
+DROP TABLE
+DROP TABLE
+DROP TABLE
+DROP SCHEMA
+CREATE SCHEMA
+JSON date -> Query <query-id> failed: Failed to read file at local:///data/a6_json_edg
+OPENX_JSON date -> "<NULL>"
+JSON timestamp -> Query <query-id> failed: Failed to read file at local:///data/a6_json_edg
+OPENX_JSON timestamp -> "<NULL>"
+JSON decimal(10,2) -> "<NULL>"
+OPENX_JSON decimal(10,2) -> "<NULL>"
+JSON integer -> Query <query-id> failed: Failed to read file at local:///data/a6_json_edg
+OPENX_JSON integer -> "<NULL>"
+DROP SCHEMA
+exit=0

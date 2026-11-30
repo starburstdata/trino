@@ -1,0 +1,17 @@
+ r  |    t    |  f   
+----+---------+------
+ ac | varchar | [ac] 
+(1 row)
+ r  |    t    |  f   
+----+---------+------
+ ac | varchar | [ac] 
+(1 row)
+   r   |    t    |    f    
+-------+---------+---------
+ a  c  | char(5) | [a  c ] 
+(1 row)
+ r  |    t    
+----+---------
+ ac | varchar 
+(1 row)
+exit=0

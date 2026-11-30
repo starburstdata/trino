@@ -1,0 +1,70 @@
+585acf7fc09b9c259167d1a400618ae7d40677755867775123bcd6f6110720c9
+CREATE CATALOG
+CREATE SCHEMA
+CREATE TABLE
+INSERT: 4 rows
+CREATE TABLE
+INSERT: 3 rows
+                              Query Plan                               
+-----------------------------------------------------------------------
+ Trino version: 484-870-gebaa163                                       
+ Fragment 0 [SINGLE]                                                   
+     Output layout: [c_int]                                            
+     Output partitioning: SINGLE []                                    
+     Output[columnNames = [c_int]]                                     
+     │   Layout: [c_int:integer]                                       
+     │   Estimates: {rows: 0 (0B), cpu: 0, memory: 0B, network: 0B}    
+     └─ Values[]                                                       
+            Layout: [c_int:integer]                                    
+            Estimates: {rows: 0 (0B), cpu: 0, memory: 0B, network: 0B} 
+                                                                       
+                                                                       
+(1 row)
+    m     | ids  
+----------+------
+ pushdown | NULL 
+(1 row)
+    m     |  ids   
+----------+--------
+ pushdown | [2, 4] 
+(1 row)
+    m     | ids 
+----------+-----
+ pushdown | [4] 
+(1 row)
+    m     | ids 
+----------+-----
+ pushdown | [1] 
+(1 row)
+    m     |  ids   
+----------+--------
+ pushdown | [2, 3] 
+(1 row)
+SET SESSION
+      m      | ids  
+-------------+------
+ no pushdown | NULL 
+(1 row)
+      m      |  ids   
+-------------+--------
+ no pushdown | [2, 4] 
+(1 row)
+      m      | ids 
+-------------+-----
+ no pushdown | [4] 
+(1 row)
+      m      | ids  
+-------------+------
+ no pushdown | NULL 
+(1 row)
+      m      | ids 
+-------------+-----
+ no pushdown | [3] 
+(1 row)
+RESET SESSION
+DROP TABLE
+DROP TABLE
+DROP SCHEMA
+DROP CATALOG
+a7-pg
+exit=0

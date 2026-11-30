@@ -1,0 +1,72 @@
+CREATE SCHEMA
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+INSERT: 1 row
+INSERT: 1 row
+INSERT: 1 row
+INSERT: 1 row
+INSERT: 1 row
+INSERT: 1 row
+INSERT: 1 row
+INSERT: 1 row
+INSERT: 1 row
+INSERT: 1 row
+DROP COLUMN
+DROP COLUMN
+DROP COLUMN
+DROP COLUMN
+DROP COLUMN
+DROP COLUMN
+DROP COLUMN
+DROP COLUMN
+DROP COLUMN
+DROP COLUMN
+     fmt      | a | c 
+--------------+---+---
+ avro         | 1 | 3 
+ csv          | 1 | 2 
+ json         | 1 | 3 
+ openx_json   | 1 | 3 
+ orc          | 1 | 2 
+ parquet      | 1 | 3 
+ rcbinary     | 1 | 2 
+ rctext       | 1 | 2 
+ sequencefile | 1 | 2 
+ textfile     | 1 | 2 
+(10 rows)
+SET SESSION
+          fmt          | a | c 
+-----------------------+---+---
+ orc(use_column_names) | 1 | 3 
+(1 row)
+RESET SESSION
+DROP TABLE
+DROP TABLE
+DROP TABLE
+DROP TABLE
+DROP TABLE
+DROP TABLE
+DROP TABLE
+DROP TABLE
+DROP TABLE
+DROP TABLE
+CREATE TABLE
+INSERT: 1 row
+DROP COLUMN
+INSERT: 1 row
+ a  | c  | p 
+----+----+---
+  1 |  2 | 0 
+ 10 | 30 | 1 
+(2 rows)
+DROP TABLE
+DROP SCHEMA
+exit=0

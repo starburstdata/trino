@@ -1,0 +1,39 @@
+CREATE SCHEMA
+CREATE TABLE
+CREATE TABLE
+INSERT: 1 row
+INSERT: 1 row
+ indf_3keys 
+------------
+          0 
+(1 row)
+ explicit_3keys 
+----------------
+              1 
+(1 row)
+SET SESSION
+ indf_3keys_no_df 
+------------------
+                1 
+(1 row)
+RESET SESSION
+DROP TABLE
+DROP TABLE
+DROP SCHEMA
+CREATE SCHEMA
+CREATE TABLE
+CREATE TABLE
+INSERT: 1 row
+INSERT: 1 row
+ mixed_eq_indf 
+---------------
+             0 
+(1 row)
+ indf_only_k3 
+--------------
+            1 
+(1 row)
+DROP TABLE
+DROP TABLE
+DROP SCHEMA
+exit=0

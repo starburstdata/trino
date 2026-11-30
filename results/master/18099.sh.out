@@ -1,0 +1,17 @@
+CREATE CATALOG
+CREATE SCHEMA
+-- Coral translation (default): expect '12' for both
+ p | a  | len 
+---+----+-----
+ 0 | 12 |   2 
+ 1 | 12 |   2 
+(2 rows)
+-- Legacy (pass-through) translation, opt-in: Trino substr semantics
+ p | a  | len 
+---+----+-----
+ 0 |    |   0 
+ 1 | 12 |   2 
+(2 rows)
+DROP SCHEMA
+DROP CATALOG
+exit=0

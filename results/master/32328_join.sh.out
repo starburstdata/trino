@@ -1,0 +1,7 @@
+CREATE SCHEMA
+CREATE TABLE: 2 rows
+CREATE TABLE: 2 rows
+attempt 1: bucketed/repartitioned pair counts = "4" "4" 
+attempt 2: bucketed/repartitioned pair counts = "4" "4" 
+attempt 3: bucketed/repartitioned pair counts = "2" "4" 
+exit=0

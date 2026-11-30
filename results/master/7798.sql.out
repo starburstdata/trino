@@ -1,0 +1,20 @@
+  eq  | in_list | in_subquery | in_subquery_nested 
+------+---------+-------------+--------------------
+ NULL | NULL    | false       | false              
+(1 row)
+CREATE SCHEMA
+CREATE TABLE: 2 rows
+CREATE TABLE: 1 row
+ id |  eq   | in_subquery 
+----+-------+-------------
+  1 | NULL  | false       
+  2 | false | false       
+(2 rows)
+ where_not_in 
+--------------
+            2 
+(1 row)
+DROP TABLE
+DROP TABLE
+DROP SCHEMA
+exit=0

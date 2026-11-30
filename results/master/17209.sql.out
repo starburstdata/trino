@@ -1,0 +1,24 @@
+ original 
+----------
+ false    
+(1 row)
+ row_form 
+----------
+ false    
+(1 row)
+CREATE SCHEMA
+CREATE TABLE: 2 rows
+CREATE TABLE: 1 row
+ id | identical_indeterminate | array_null_elem | row_null_field 
+----+-------------------------+-----------------+----------------
+  1 | false                   | false           | false          
+  2 | false                   | false           | false          
+(2 rows)
+ where_not_in 
+--------------
+            2 
+(1 row)
+DROP TABLE
+DROP TABLE
+DROP SCHEMA
+exit=0

@@ -1,0 +1,67 @@
+ x |  y  
+---+-----
+ 1 | 100 
+ 2 |  10 
+(2 rows)
+ x |  y  
+---+-----
+ 2 |  10 
+ 1 | 100 
+(2 rows)
+ x |  y  
+---+-----
+ 1 | 100 
+ 2 |  10 
+(2 rows)
+                               Query Plan                               
+------------------------------------------------------------------------
+ Trino version: 484                                                     
+ Fragment 0 [SINGLE]                                                    
+     Output layout: [field, field_0]                                    
+     Output partitioning: SINGLE []                                     
+     Output[columnNames = [x, y]]                                       
+     │   Layout: [field:integer, field_0:integer]                       
+     │   Estimates: {rows: 2 (20B), cpu: 0, memory: 0B, network: 0B}    
+     │   x := field                                                     
+     │   y := field_0                                                   
+     └─ Values[]                                                        
+            Layout: [field:integer, field_0:integer]                    
+            Estimates: {rows: 2 (20B), cpu: 0, memory: 0B, network: 0B} 
+            (integer '1', integer '100')                                
+            (integer '2', integer '10')                                 
+                                                                        
+                                                                        
+(1 row)
+   name    
+-----------
+ ALGERIA   
+ ARGENTINA 
+ CANADA    
+ ETHIOPIA  
+(4 rows)
+   name    
+-----------
+ ETHIOPIA  
+ CANADA    
+ ARGENTINA 
+ ALGERIA   
+(4 rows)
+ x 
+---
+ 5 
+(1 row)
+ x 
+---
+ 3 
+ 4 
+(2 rows)
+ x 
+---
+ 1 
+(1 row)
+ x 
+---
+ 3 
+ 2 
+(2 rows)
+exit=0

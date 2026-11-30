@@ -1,0 +1,17 @@
+{"unrecognizedProperties":{},"status":"a9_upsert successfully added"}
+{"unrecognizedProperties":{"/tableIndexConfig/loadOnHeap":false},"status":"Table a9_upsert_REALTIME successfully added"}
+CREATE CATALOG
+--- during ingestion (expected 1000 everywhere: one row per primary key)
+pinot broker count(*) (upsert view):                        1000
+trino, pushed down (reporter's query2):                     "1000" 
+trino, not pushed down (reporter's query1) count(*):         "17000" 
+trino, segment scan count(*), count(DISTINCT k):            "18000","1000" 
+trino, segment scan, all segments in one split:              "1000","1000" 
+--- after ingestion stopped for > 10s (newSegmentTrackingTimeMs)
+pinot broker count(*) (upsert view):                        1000
+trino, pushed down (reporter's query2):                     "1000" 
+trino, not pushed down (reporter's query1) count(*):         "1000" 
+trino, segment scan count(*), count(DISTINCT k):            "1000","1000" 
+trino, segment scan, all segments in one split:              "1000","1000" 
+DROP CATALOG
+exit=0

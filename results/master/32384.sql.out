@@ -1,0 +1,23 @@
+  x   | eq_all | ne_any | ne_some | eq_all_expanded | ne_any_expanded | eq_all_single_distinct 
+------+--------+--------+---------+-----------------+-----------------+------------------------
+ NULL | false  | true   | true    | NULL            | NULL            | NULL                   
+    1 | false  | true   | true    | false           | true            | false                  
+    2 | false  | true   | true    | false           | true            | true                   
+(3 rows)
+  x   
+------
+ NULL 
+    1 
+    2 
+(3 rows)
+  x   
+------
+ NULL 
+    1 
+    2 
+(3 rows)
+ null_eq_all 
+-------------
+ false       
+(1 row)
+exit=0

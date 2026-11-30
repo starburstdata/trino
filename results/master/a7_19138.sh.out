@@ -1,0 +1,17 @@
+85ed9f0ba467196d05d4fd9793c08ac1ad3c902b81a771153e76e4b9e45034f6
+CREATE CATALOG
+1	880F087ED4FF43
+2	880F087ED4FF43
+ClickHouse-native WHERE d = 2.225E-307	[]
+INSERT: 1 row
+1	0043FFD47E080F88 2	0043FFD47E080F88 4	0043FFD47E080F88 
+pushdown:    d = 2.225E-307	 
+no pushdown: d = 2.225E-307	 
+pushdown:    d = 2.2249999999999998E-307	[1, 2, 4] 
+no pushdown: d = 2.2249999999999998E-307	[1, 2, 4] 
+TableScan[table = a7_ch:a7_db.a7_dbl .a7_db.a7_dbl constraint on [d]
+DROP TABLE
+DROP SCHEMA
+DROP CATALOG
+a7-ch
+exit=0

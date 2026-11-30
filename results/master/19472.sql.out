@@ -1,0 +1,27 @@
+                                                                       Query Plan                                                                        
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+ Trino version: 484-870-gebaa163                                                                                                                         
+ Fragment 0 [SINGLE]                                                                                                                                     
+     Output layout: [expr, expr_0]                                                                                                                       
+     Output partitioning: SINGLE []                                                                                                                      
+     Output[columnNames = [a, b]]                                                                                                                        
+     │   Layout: [expr:array(integer), expr_0:array(integer)]                                                                                            
+     │   Estimates: {rows: ? (?), cpu: 0, memory: 0B, network: 0B}                                                                                       
+     │   a := expr                                                                                                                                       
+     │   b := expr_0                                                                                                                                     
+     └─ Values[]                                                                                                                                         
+            Layout: [expr:array(integer), expr_0:array(integer)]                                                                                         
+            Estimates: {rows: ? (?), cpu: 0, memory: 0B, network: 0B}                                                                                    
+            (filter(array(integer) '[1, 2, 3]', (x) -> (x = random(integer '3'))), filter(array(integer) '[1, 2, 3]', (x) -> (x = random(integer '3')))) 
+                                                                                                                                                         
+                                                                                                                                                         
+(1 row)
+ differing | total 
+-----------+-------
+       839 |  1000 
+(1 row)
+ differing | total 
+-----------+-------
+      1000 |  1000 
+(1 row)
+exit=0

@@ -1,0 +1,42 @@
+CREATE SCHEMA
+DROP TABLE
+CREATE TABLE
+INSERT: 2 rows
+ _col0 
+-------
+     0 
+(1 row)
+SET SESSION
+ _col0 
+-------
+     2 
+(1 row)
+SET SESSION
+CREATE TABLE
+INSERT: 1 row
+ _col0 
+-------
+     1 
+(1 row)
+ _col0 
+-------
+     0 
+(1 row)
+ _col0 
+-------
+     0 
+(1 row)
+CREATE TABLE: 10000 rows
+CREATE TABLE
+INSERT: 1 row
+MERGE: 1 row
+ total_rows | rows_with_k1_0 | v2_rows 
+------------+----------------+---------
+      10001 |              2 |       1 
+(1 row)
+DROP TABLE
+DROP TABLE
+DROP TABLE
+DROP TABLE
+DROP SCHEMA
+exit=0

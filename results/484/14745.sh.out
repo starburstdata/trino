@@ -1,0 +1,13 @@
+a6_hms round 1: ALTERs reported OK=4/4, columns now=2 (expected 5)  col,col0
+a6_hms round 2: ALTERs reported OK=4/4, columns now=2 (expected 5)  col,col2
+a6_hms round 3: ALTERs reported OK=4/4, columns now=2 (expected 5)  col,col3
+a6_hms round 4: ALTERs reported OK=4/4, columns now=2 (expected 5)  col,col1
+a6_hms round 5: ALTERs reported OK=4/4, columns now=3 (expected 5)  col,col1,col2
+a6_hms: rounds with lost columns = 5/5
+hive round 1: ALTERs reported OK=4/4, columns now=5 (expected 5)  col,col0,col3,col1,col2
+hive round 2: ALTERs reported OK=4/4, columns now=5 (expected 5)  col,col1,col2,col3,col0
+hive round 3: ALTERs reported OK=4/4, columns now=5 (expected 5)  col,col0,col3,col2,col1
+hive round 4: ALTERs reported OK=4/4, columns now=5 (expected 5)  col,col2,col0,col1,col3
+hive round 5: ALTERs reported OK=4/4, columns now=5 (expected 5)  col,col1,col2,col3,col0
+hive: rounds with lost columns = 0/5
+exit=0

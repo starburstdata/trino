@@ -1,0 +1,22 @@
+    ct    | vlen  |  eq   |  gt  |  eq2  
+----------+-------+-------+------+-------
+ char(10) | 65537 | false | true | false 
+(1 row)
+ vlen  |  eq   | in_list 
+-------+-------+---------
+ 65537 | false | false   
+(1 row)
+ join_matches 
+--------------
+            0 
+(1 row)
+SET SESSION
+ vlen  |  eq  | in_list 
+-------+------+---------
+ 65537 | true | true    
+(1 row)
+ join_matches 
+--------------
+            1 
+(1 row)
+exit=0

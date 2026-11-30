@@ -1,0 +1,21 @@
+== classes from the issue on master:
+TestPinotConnectorSmokeTest.java
+TestPinotConnectorTest.java
+== removal/rename commits:
+bab146ab2fe 2024-05-31 Remove legacy non-gRPC client from Pinot
+616aa8162f2 2024-06-03 Rename BasePinotConnectorSmokeTest to TestPinotConnectorSmokeTest
+f2f7594cbaa 2023-04-14 Fix Pinot test class names
+== realtime tables created right after Kafka sends, no wait for ingestion:
+183:        kafka.sendMessages(allTypesRecordsBuilder.build().stream(), schemaRegistryAwareProducer(kafka));
+186:        pinot.addRealTimeTable(tableName + "_realtimeSpec.json", tableName);
+194:        kafka.sendMessages(records.stream(), schemaRegistryAwareProducer(kafka));
+197:        pinot.addRealTimeTable("string_realtimeSpec.json", STRING_TYPE_TABLE);
+234:        kafka.sendMessages(mixedCaseProducerRecords.stream(), schemaRegistryAwareProducer(kafka));
+236:        pinot.addRealTimeTable("mixed_case_realtimeSpec.json", MIXED_CASE_COLUMN_NAMES_TABLE);
+   (no ingestion wait in TestingPinotCluster.addRealTimeTable)
+== failing Pinot jobs in last 100 master ci.yml runs:
+HTTP 502: Server Error (https://api.github.com/repos/trinodb/trino/actions/runs/37864277431/jobs?per_page=100)
+HTTP 502: Server Error (https://api.github.com/repos/trinodb/trino/actions/runs/37551429913/jobs?per_page=100)
+HTTP 502: Server Error (https://api.github.com/repos/trinodb/trino/actions/runs/37247162201/jobs?per_page=100)
+(end)
+exit=0

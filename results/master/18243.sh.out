@@ -1,0 +1,33 @@
+CREATE CATALOG
+trino> SHOW COLUMNS FROM a8_mongo.a8_db.a8_t18243
+    Column    |         Type         | Extra | Comment 
+--------------+----------------------+-------+---------
+ dotted.field | varchar              |       |         
+ dotted       | row("field" varchar) |       |         
+(2 rows)
+trino> SELECT dotted.field FROM a8_mongo.a8_db.a8_t18243
+ field 
+-------
+ bar   
+(1 row)
+trino> SELECT "dotted.field" FROM a8_mongo.a8_db.a8_t18243
+ dotted.field 
+--------------
+ NULL         
+(1 row)
+trino> SELECT "dotted.field", dotted.field FROM a8_mongo.a8_db.a8_t18243
+ dotted.field | field 
+--------------+-------
+ NULL         | NULL  
+(1 row)
+     Output[columnNames = [dotted.field, field]]                                   
+     │   dotted.field := dotted_field_1                                            
+     │   field := dotted_field_1                                                   
+     └─ TableScan[table = a8_mongo:a8_db.a8_t18243 columns=[dotted.field:varchar]] 
+            dotted_field_1 := dotted.field:varchar                                 
+trino> SET SESSION a8_mongo.projection_pushdown_enabled = false; SELECT "dotted.field", dotted.field FROM a8_mongo.a8_db.a8_t18243
+SET SESSION
+Query <query-id> failed: Command execution failed on MongoDB server with error 31250 (Location31250): 'Path collision at dotted' on server a8-mongo:27017. The full response is {"ok": 0.0, "errmsg": "Path collision at dotted", "code": 31250, "codeName": "Location31250"}
+
+DROP CATALOG
+exit=0

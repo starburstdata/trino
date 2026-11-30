@@ -1,0 +1,8 @@
+CREATE CATALOG
+SELECT count(*) FROM a9_cass.a9_ks.a9_bug WHERE id = '1'                                        -> "0" 
+SELECT count(*) FROM a9_cass.a9_ks.a9_bug WHERE id = '1' AND trino_filter_col = 0               -> "0" 
+SELECT count(*) FROM a9_cass.a9_ks.a9_bug WHERE id = '1'                                        -> "1" 
+SELECT count(*) FROM a9_cass.a9_ks.a9_bug WHERE id = '1' AND trino_filter_col = 0               -> "1" 
+SELECT trino_filter_col FROM a9_cass.a9_ks.a9_bug WHERE id = '1' AND trino_filter_col = 0       -> "0" 
+DROP CATALOG
+exit=0

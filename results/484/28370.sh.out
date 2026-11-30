@@ -1,0 +1,11 @@
+CREATE CATALOG
+       └─ LocalExchange[partitioning = ROUND_ROBIN]
+          └─ RowNumber[]
+             └─ LocalExchange[partitioning = SINGLE]
+    TableScan[table = a3_pg:public.big a3db.public.big sortOrder=[name:varchar:text ASC NULLS LAST] limit=200010 columns=[name:varchar:text]]
+TopN pushdown on:
+unsorted=4/20 wrong_row_set=0/20
+TopN pushdown off:
+unsorted=0/20 wrong_row_set=0/20
+DROP CATALOG
+exit=0

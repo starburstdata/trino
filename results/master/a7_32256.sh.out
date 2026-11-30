@@ -1,0 +1,50 @@
+WARNING: The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested
+94f069335da792adffac3d57c1dce83acd90757ac32e205d1e252ac5a844eab9
+778ca9d73a566155f5940f21a43511a2bb0adf9d21df3ce5a0bacb0325f9d421
+CREATE CATALOG
+CREATE TABLE
+INSERT: 5 rows
+                                                                                                                                                   Query Plan                                                                                                                                                   
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Trino version: 484-870-gebaa163                                                                                                                                                                                                                                                                                
+ Fragment 0 [SOURCE]                                                                                                                                                                                                                                                                                            
+     Output layout: [id]                                                                                                                                                                                                                                                                                        
+     Output partitioning: SINGLE []                                                                                                                                                                                                                                                                             
+     Output[columnNames = [id]]                                                                                                                                                                                                                                                                                 
+     │   Layout: [id:integer]                                                                                                                                                                                                                                                                                   
+     │   Estimates: {rows: ? (?), cpu: 0, memory: 0B, network: 0B}                                                                                                                                                                                                                                              
+     └─ TableScan[table = a7_ignite:public.a7_like IGNITE.PUBLIC.A7_LIKE constraints=[ParameterizedExpression[expression=(`V`) LIKE (?), parameters=[QueryParameter{jdbcType=Optional.empty, type=varchar(6), value=Optional[Slice{base=[B@75ca426b, baseOffset=0, length=6}]}]]] columns=[ID:integer:INTEGER]] 
+            Layout: [id:integer]                                                                                                                                                                                                                                                                                
+            Estimates: {rows: ? (?), cpu: ?, memory: 0B, network: 0B}                                                                                                                                                                                                                                           
+            id := ID:integer:INTEGER                                                                                                                                                                                                                                                                            
+                                                                                                                                                                                                                                                                                                                
+                                                                                                                                                                                                                                                                                                                
+(1 row)
+   mode   | ids 
+----------+-----
+ pushdown | [3] 
+(1 row)
+   mode   | ids 
+----------+-----
+ pushdown | [4] 
+(1 row)
+SET SESSION
+    mode     | ids 
+-------------+-----
+ no pushdown | [1] 
+(1 row)
+    mode     | ids 
+-------------+-----
+ no pushdown | [1] 
+(1 row)
+RESET SESSION
+DELETE: 1 row
+     mode     | remaining_ids 
+--------------+---------------
+ after delete | [1, 2, 4, 5]  
+(1 row)
+DROP TABLE
+DROP CATALOG
+a7-trino
+a7-ignite
+exit=0

@@ -1,0 +1,27 @@
+>> SELECT 3 IN (2, 4, 3, 5 / 0) AS constant
+Query <query-id> failed: Division by zero
+>> SELECT IF(3 IN (2, 4, 3, 5 / 0), 1e0, x + x) AS in_if FROM (VALUES rand()) t(x)
+ in_if 
+   1.0 
+(1 row)
+>> SELECT x IN (2, 4, 3, 5 / 0) AS inlined_values FROM (VALUES 3) t(x)
+Query <query-id> failed: Division by zero
+>> CREATE SCHEMA IF NOT EXISTS memory.a1_s
+CREATE SCHEMA
+>> CREATE TABLE memory.a1_s.a1_t21152 AS SELECT * FROM (VALUES (3, 0), (7, 0)) t(x, y)
+CREATE TABLE: 2 rows
+>> SELECT x, x IN (2, 4, 3, 5 / y) AS r FROM memory.a1_s.a1_t21152 WHERE x = 3
+ x |  r   
+ 3 | true 
+(1 row)
+>> SELECT x, x IN (5 / y, 3) AS r FROM memory.a1_s.a1_t21152 WHERE x = 3
+ x |  r   
+ 3 | true 
+(1 row)
+>> SELECT x, x IN (2, 4, 3, 5 / y) AS r FROM memory.a1_s.a1_t21152 WHERE x = 7
+Query <query-id> failed: Division by zero
+>> DROP TABLE memory.a1_s.a1_t21152
+DROP TABLE
+>> DROP SCHEMA memory.a1_s
+DROP SCHEMA
+exit=0

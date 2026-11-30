@@ -1,0 +1,29 @@
+== phase 1: default sql_mode
+93b4a35dcdb072fbe0975d27a0944bd7f4ed170851730aaa899321122b958dfa
+ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION
+CREATE CATALOG
+INSERT: 4 rows
+pushdown:    v LIKE '%a\\%b%'	[3] 
+no pushdown: v LIKE '%a\\%b%'	[1] 
+pushdown:    v LIKE '%\\_%'	[4] 
+no pushdown: v LIKE '%\\_%'	[1] 
+CREATE TABLE
+stored comment (hex; expected 615C6263 = a\bc): 615C6263
+0 
+DROP CATALOG
+a7-mysql
+== phase 2: NO_BACKSLASH_ESCAPES
+f59646d2cfbbd0997c76ab817c875f4073b769e334d5d824af6b62307be3bc38
+NO_BACKSLASH_ESCAPES,STRICT_TRANS_TABLES,NO_ENGINE_SUBSTITUTION
+CREATE CATALOG
+INSERT: 4 rows
+pushdown:    v LIKE '%a\\%b%'	[1] 
+no pushdown: v LIKE '%a\\%b%'	[1] 
+pushdown:    v LIKE '%\\_%'	[1] 
+no pushdown: v LIKE '%\\_%'	[1] 
+CREATE TABLE
+stored comment (hex; expected 615C6263 = a\bc): 615C5C6263
+Query <query-id> failed: line 1:22: Table 'a7_mysql.a7_db.a7_cmt' does not exist LINE 1: SELECT count(*) FROM a7_mysql.a7_db.a7_cmt 
+DROP CATALOG
+a7-mysql
+exit=0

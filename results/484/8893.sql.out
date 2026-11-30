@@ -1,0 +1,45 @@
+CREATE SCHEMA
+CREATE TABLE
+INSERT: 2 rows
+CREATE TABLE
+INSERT: 2 rows
+CREATE SCHEMA
+CREATE TABLE
+INSERT: 2 rows
+CREATE TABLE
+INSERT: 2 rows
+CREATE SCHEMA
+CREATE TABLE: 2 rows
+        t        | gt |  lt  | eq_small | btw  | in_list 
+-----------------+----+------+----------+------+---------
+ memory_ctrl     |  1 | NULL |     NULL | NULL |    NULL 
+ delta           |  1 |    1 |        1 |    1 |       2 
+ iceberg_orc     |  1 |    1 |        1 |    1 |       2 
+ iceberg_parquet |  1 |    1 |        1 |    1 |       2 
+ hive_parquet    |  1 |    1 |        1 |    1 |       2 
+ hive_orc        |  1 |    1 |        1 |    1 |       2 
+(6 rows)
+ column_name | data_size | distinct_values_count | nulls_fraction | row_count | low_value | high_value 
+-------------+-----------+-----------------------+----------------+-----------+-----------+------------
+ x           |      NULL |                   2.0 |            0.0 |      NULL | -1.0E20   | -1.0E-10   
+ NULL        |      NULL |                  NULL |           NULL |       2.0 | NULL      | NULL       
+(2 rows)
+ column_name | data_size | distinct_values_count | nulls_fraction | row_count | low_value | high_value 
+-------------+-----------+-----------------------+----------------+-----------+-----------+------------
+ x           |      NULL |                   2.0 |            0.0 |      NULL | -1.0E20   | -1.0E-10   
+ NULL        |      NULL |                  NULL |           NULL |       2.0 | NULL      | NULL       
+(2 rows)
+ column_name | data_size | distinct_values_count | nulls_fraction | row_count | low_value | high_value 
+-------------+-----------+-----------------------+----------------+-----------+-----------+------------
+ x           |      NULL |                   2.0 |            0.0 |      NULL | -1.0E20   | -1.0E-10   
+ NULL        |      NULL |                  NULL |           NULL |       2.0 | NULL      | NULL       
+(2 rows)
+DROP TABLE
+DROP TABLE
+DROP SCHEMA
+DROP TABLE
+DROP TABLE
+DROP SCHEMA
+DROP TABLE
+DROP SCHEMA
+exit=0

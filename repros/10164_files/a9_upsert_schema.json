@@ -1,0 +1,4 @@
+{"schemaName":"a9_upsert","primaryKeyColumns":["k"],
+ "dimensionFieldSpecs":[{"name":"k","dataType":"STRING"}],
+ "metricFieldSpecs":[{"name":"v","dataType":"LONG"}],
+ "dateTimeFieldSpecs":[{"name":"ts","dataType":"LONG","format":"1:MILLISECONDS:EPOCH","granularity":"1:MILLISECONDS"}]}

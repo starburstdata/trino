@@ -1,0 +1,31 @@
+CREATE SCHEMA
+CREATE TABLE: 2 rows
+ observed 
+----------
+ NULL     
+(1 row)
+  x  |  e00  |  e11  | in_list | or_form | in_list_row 
+-----+-------+-------+---------+---------+-------------
+   1 | false | NULL  | NULL    | NULL    | NULL        
+ 100 | false | false | NULL    | NULL    | NULL        
+(2 rows)
+ not_in_array 
+--------------
+            0 
+(1 row)
+ not_in_row 
+------------
+          0 
+(1 row)
+  x  | e100  | emix  | in_mixed 
+-----+-------+-------+----------
+   1 | false | false | false    
+ 100 | NULL  | false | false    
+(2 rows)
+ not_in_mixed 
+--------------
+            2 
+(1 row)
+DROP TABLE
+DROP SCHEMA
+exit=0

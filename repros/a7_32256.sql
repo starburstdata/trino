@@ -1,0 +1,10 @@
+CREATE TABLE a7_ignite.public.a7_like (id integer, v varchar(10)) WITH (primary_key = ARRAY['id']);
+INSERT INTO a7_ignite.public.a7_like VALUES (1, 'a\b'), (2, 'ab'), (3, 'a%b'), (4, 'a_b'), (5, 'axb');
+SELECT 'pushdown' AS mode, array_agg(id ORDER BY id) AS ids FROM a7_ignite.public.a7_like WHERE v LIKE '%a\%b%';
+SELECT 'trino-eval' AS mode, array_agg(id ORDER BY id) AS ids FROM a7_ignite.public.a7_like WHERE concat(v, '') LIKE '%a\%b%';
+SELECT 'pushdown' AS mode, array_agg(id ORDER BY id) AS ids FROM a7_ignite.public.a7_like WHERE v LIKE '%\_%';
+SELECT 'trino-eval' AS mode, array_agg(id ORDER BY id) AS ids FROM a7_ignite.public.a7_like WHERE concat(v, '') LIKE '%\_%';
+EXPLAIN SELECT id FROM a7_ignite.public.a7_like WHERE v LIKE '%a\%b%';
+DELETE FROM a7_ignite.public.a7_like WHERE v LIKE '%a\%b%';
+SELECT 'after delete' AS mode, array_agg(id ORDER BY id) AS remaining_ids FROM a7_ignite.public.a7_like;
+DROP TABLE a7_ignite.public.a7_like;

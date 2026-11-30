@@ -1,0 +1,60 @@
+CREATE CATALOG
+CREATE CATALOG
+CREATE SCHEMA
+CREATE SCHEMA
+== scenarios A-E (a9_hive2)
+A rows inserted by threads (expected 40): 40
+B error: Query failed (#<query-id>): Query already begun: Optional[<query-id>] while starting query <query-id>
+C error: Query failed (#<query-id>): Query already begun: Optional[<query-id>] while starting query <query-id>
+C commit error: Query failed (#<query-id>): Current transaction has already been aborted
+D txn thread: error: Query failed (#<query-id>): Query already begun: Optional[<query-id>] while starting query <query-id>
+D txn thread: error: Query failed (#<query-id>): Current transaction is aborted, commands ignored until end of transaction block
+D txn thread: ok
+D txn thread: ok
+D commit error: Query failed (#<query-id>): Current transaction has already been aborted (inserts reported ok=2)
+D rows persisted: 0
+E MISMATCH round 1024: insertsOk=6 committed=true persisted=1
+E MISMATCH round 1025: insertsOk=6 committed=true persisted=1
+E MISMATCH round 1026: insertsOk=8 committed=true persisted=1
+E MISMATCH round 1027: insertsOk=8 committed=true persisted=1
+E MISMATCH round 1028: insertsOk=8 committed=true persisted=1
+E MISMATCH round 1001: insertsOk=6 committed=true persisted=1
+E MISMATCH round 1002: insertsOk=8 committed=true persisted=1
+E MISMATCH round 1003: insertsOk=8 committed=true persisted=1
+E MISMATCH round 1004: insertsOk=5 committed=true persisted=1
+E MISMATCH round 1005: insertsOk=8 committed=true persisted=1
+E MISMATCH round 1006: insertsOk=6 committed=true persisted=1
+E MISMATCH round 1007: insertsOk=8 committed=true persisted=1
+E MISMATCH round 1008: insertsOk=8 committed=true persisted=1
+E MISMATCH round 1009: insertsOk=8 committed=true persisted=1
+E MISMATCH round 1010: insertsOk=8 committed=true persisted=1
+E MISMATCH round 1011: insertsOk=8 committed=true persisted=1
+E MISMATCH round 1012: insertsOk=4 committed=true persisted=1
+E MISMATCH round 1013: insertsOk=8 committed=true persisted=1
+E MISMATCH round 1014: insertsOk=8 committed=true persisted=1
+E MISMATCH round 1015: insertsOk=8 committed=true persisted=1
+E MISMATCH round 1016: insertsOk=8 committed=true persisted=1
+E MISMATCH round 1017: insertsOk=5 committed=true persisted=1
+E MISMATCH round 1018: insertsOk=8 committed=true persisted=1
+E MISMATCH round 1019: insertsOk=8 committed=true persisted=1
+E MISMATCH round 1020: insertsOk=8 committed=true persisted=1
+E MISMATCH round 1021: insertsOk=6 committed=true persisted=1
+E MISMATCH round 1022: insertsOk=6 committed=true persisted=1
+E MISMATCH round 1023: insertsOk=6 committed=true persisted=1
+E rounds=30 mismatches=28
+E error x2: COMMIT: Query failed (#<qid>): Current transaction has already been aborted
+E error x13: Query failed (#<qid>): Current transaction is aborted, commands ignored until end of transaction block
+E error x15: Query failed (#<qid>): Query already begun: Optional[<qid>] while starting query <qid>
+== control: sequential inserts in one transaction
+insert 0 -> 1
+Exception in thread "main" java.sql.SQLException: Query failed (#<query-id>): Inserting into an unpartitioned table that were added, altered, or inserted into in the same transaction is not supported
+Caused by: java.lang.UnsupportedOperationException: Inserting into an unpartitioned table that were added, altered, or inserted into in the same transaction is not supported
+== silent lost writes (a9_hive2)
+round 0: INSERTs returning 1 = 6, explicit transactions started in this round and still open before commit = 8, commit() ok, rows visible after commit = 1
+round 1: INSERTs returning 1 = 6, explicit transactions started in this round and still open before commit = 8, commit() ok, rows visible after commit = 1
+round 2: INSERTs returning 1 = 8, explicit transactions started in this round and still open before commit = 8, commit() ok, rows visible after commit = 1
+round 3: INSERTs returning 1 = 8, explicit transactions started in this round and still open before commit = 8, commit() ok, rows visible after commit = 1
+round 4: INSERTs returning 1 = 6, explicit transactions started in this round and still open before commit = 8, commit() ok, rows visible after commit = 1
+Orphaned transactions are aborted by the server after transaction.idle-timeout (default 5m); drop catalogs after that:
+  docker exec trino-repro trino --execute 'DROP CATALOG a9_hive'; docker exec trino-repro trino --execute 'DROP CATALOG a9_hive2'
+exit=0

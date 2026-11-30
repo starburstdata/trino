@@ -1,0 +1,27 @@
+     x     | eq_all | ne_any | eq_all_expanded | ne_any_expanded 
+-----------+--------+--------+-----------------+-----------------
+ {1, 2}    | false  | true   | false           | true            
+ {1, NULL} | false  | true   | NULL            | NULL            
+ {2, 2}    | false  | true   | false           | true            
+(3 rows)
+   x    | eq_all | ne_any | eq_all_expanded | ne_any_expanded 
+--------+--------+--------+-----------------+-----------------
+ [NULL] | false  | true   | NULL            | NULL            
+ [1]    | false  | true   | false           | true            
+ [2]    | false  | true   | false           | true            
+(3 rows)
+     x     
+-----------
+ {1, 2}    
+ {1, NULL} 
+ {2, 2}    
+(3 rows)
+ single_distinct 
+-----------------
+ NULL            
+(1 row)
+ lo_hi_only 
+------------
+ false      
+(1 row)
+exit=0

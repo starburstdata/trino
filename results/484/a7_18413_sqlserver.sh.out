@@ -1,0 +1,24 @@
+WARNING: The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested
+aface494a2b890d234daddeb13b8d501352e1b491fb0ba33d159a21590d3cb95
+CREATE CATALOG
+
+(5 rows affected)
+
+(5 rows affected)
+pushdown:    CI LIKE	[4] 
+no pushdown: CI LIKE	[4] 
+pushdown:    CI =	[4] 
+no pushdown: CI =	[4] 
+pushdown:    CS LIKE [ (separate bug)	[8] 
+no pushdown: CS LIKE [ (separate bug)	[7] 
+CREATE TABLE
+INSERT: 1 row
+Query <query-id> failed: An error occurred during the current command (Done status 0). Conversion failed when converting date and/or time from character string.  
+Query <query-id> failed: Failed to insert data: Conversion failed when converting date and/or time from character string.  
+[2017-12-07] 
+DROP TABLE
+DROP TABLE
+DROP TABLE
+DROP CATALOG
+a7-mssql
+exit=0

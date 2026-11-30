@@ -1,0 +1,76 @@
+store: docker.elastic.co/elasticsearch/elasticsearch:7.17.27     "number" : "7.17.27",
+CREATE CATALOG
+Q: SELECT array_agg(id ORDER BY id) FROM a8_es.default.a8_ne WHERE k <> ''
+  allow_pushdown_into_connectors=true: [1, 5] 
+  allow_pushdown_into_connectors=false: [1, 5] 
+Q: SELECT array_agg(id ORDER BY id) FROM a8_es.default.a8_ne WHERE t <> ''
+  allow_pushdown_into_connectors=true: [1, 5] 
+  allow_pushdown_into_connectors=false: [1, 5] 
+Q: SELECT array_agg(id ORDER BY id) FROM a8_es.default.a8_ne WHERE k != 'cool'
+  allow_pushdown_into_connectors=true: [2, 5] 
+  allow_pushdown_into_connectors=false: [2, 5] 
+Q: SELECT array_agg(id ORDER BY id) FROM a8_es.default.a8_ne WHERE t != 'some text'
+  allow_pushdown_into_connectors=true: [2, 5] 
+  allow_pushdown_into_connectors=false: [2, 5] 
+Q: SELECT array_agg(id ORDER BY id) FROM a8_es.default.a8_ne WHERE k NOT IN ('cool', 'x')
+  allow_pushdown_into_connectors=true: [2] 
+  allow_pushdown_into_connectors=false: [2] 
+Q: SELECT array_agg(id ORDER BY id) FROM a8_es.default.a8_ne WHERE id <> 1
+  allow_pushdown_into_connectors=true: [2, 3, 4, 5] 
+  allow_pushdown_into_connectors=false: [2, 3, 4, 5] 
+  plan: └─ TableScan[table = a8_es:SCAN:a8_ne]
+  plan: id_0 := id::integer
+  plan: k::varchar
+  plan: :: [(<min>, ), (, <max>)]
+DROP CATALOG
+store: docker.elastic.co/elasticsearch/elasticsearch:8.11.3     "number" : "8.11.3",
+CREATE CATALOG
+Q: SELECT array_agg(id ORDER BY id) FROM a8_es.default.a8_ne WHERE k <> ''
+  allow_pushdown_into_connectors=true: [1, 5] 
+  allow_pushdown_into_connectors=false: [1, 5] 
+Q: SELECT array_agg(id ORDER BY id) FROM a8_es.default.a8_ne WHERE t <> ''
+  allow_pushdown_into_connectors=true: [1, 5] 
+  allow_pushdown_into_connectors=false: [1, 5] 
+Q: SELECT array_agg(id ORDER BY id) FROM a8_es.default.a8_ne WHERE k != 'cool'
+  allow_pushdown_into_connectors=true: [2, 5] 
+  allow_pushdown_into_connectors=false: [2, 5] 
+Q: SELECT array_agg(id ORDER BY id) FROM a8_es.default.a8_ne WHERE t != 'some text'
+  allow_pushdown_into_connectors=true: [2, 5] 
+  allow_pushdown_into_connectors=false: [2, 5] 
+Q: SELECT array_agg(id ORDER BY id) FROM a8_es.default.a8_ne WHERE k NOT IN ('cool', 'x')
+  allow_pushdown_into_connectors=true: [2] 
+  allow_pushdown_into_connectors=false: [2] 
+Q: SELECT array_agg(id ORDER BY id) FROM a8_es.default.a8_ne WHERE id <> 1
+  allow_pushdown_into_connectors=true: [2, 3, 4, 5] 
+  allow_pushdown_into_connectors=false: [2, 3, 4, 5] 
+  plan: └─ TableScan[table = a8_es:SCAN:a8_ne]
+  plan: id_0 := id::integer
+  plan: k::varchar
+  plan: :: [(<min>, ), (, <max>)]
+DROP CATALOG
+store: opensearchproject/opensearch:2.19.4     "number" : "2.19.4",
+CREATE CATALOG
+Q: SELECT array_agg(id ORDER BY id) FROM a8_os.default.a8_ne WHERE k <> ''
+  allow_pushdown_into_connectors=true: [1, 5] 
+  allow_pushdown_into_connectors=false: [1, 5] 
+Q: SELECT array_agg(id ORDER BY id) FROM a8_os.default.a8_ne WHERE t <> ''
+  allow_pushdown_into_connectors=true: [1, 5] 
+  allow_pushdown_into_connectors=false: [1, 5] 
+Q: SELECT array_agg(id ORDER BY id) FROM a8_os.default.a8_ne WHERE k != 'cool'
+  allow_pushdown_into_connectors=true: [2, 5] 
+  allow_pushdown_into_connectors=false: [2, 5] 
+Q: SELECT array_agg(id ORDER BY id) FROM a8_os.default.a8_ne WHERE t != 'some text'
+  allow_pushdown_into_connectors=true: [2, 5] 
+  allow_pushdown_into_connectors=false: [2, 5] 
+Q: SELECT array_agg(id ORDER BY id) FROM a8_os.default.a8_ne WHERE k NOT IN ('cool', 'x')
+  allow_pushdown_into_connectors=true: [2] 
+  allow_pushdown_into_connectors=false: [2] 
+Q: SELECT array_agg(id ORDER BY id) FROM a8_os.default.a8_ne WHERE id <> 1
+  allow_pushdown_into_connectors=true: [2, 3, 4, 5] 
+  allow_pushdown_into_connectors=false: [2, 3, 4, 5] 
+  plan: └─ TableScan[table = a8_os:SCAN:a8_ne]
+  plan: id_0 := id::integer
+  plan: k::varchar
+  plan: :: [(<min>, ), (, <max>)]
+DROP CATALOG
+exit=0

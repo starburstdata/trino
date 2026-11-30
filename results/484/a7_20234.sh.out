@@ -1,0 +1,74 @@
+d2d24e0cfa91722f13be832da3f56796437795f692b3e69f130bbfd2d2331ee0
+CREATE CATALOG
+
+Table created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+Commit complete.
+
+
+	ID
+----------
+CITY_NAME
+--------------------------------------------------------------------------------
+GBK_BYTES
+--------------------------------------------------------------------------------
+	 1
+崇州市
+B3E7D6DDCAD0
+
+	 2
+万源市
+CDF2D4B4CAD0
+
+	ID
+----------
+CITY_NAME
+--------------------------------------------------------------------------------
+GBK_BYTES
+--------------------------------------------------------------------------------
+
+	 3
+鹤山市
+BAD7C9BDCAD0
+
+
+
+no rows selected
+
+pushdown:    NVARCHAR2 > Ｚ	 
+no pushdown: NVARCHAR2 > Ｚ	[5] 
+pushdown:    NVARCHAR2 < 😀	[1, 2, 3] 
+no pushdown: NVARCHAR2 < 😀	[1, 2, 3, 4] 
+pushdown:    NVARCHAR2 BETWEEN	 
+no pushdown: NVARCHAR2 BETWEEN	[4, 5] 
+pushdown:    VARCHAR2 > Ｚ (AL32UTF8, control)	[5] 
+no pushdown: VARCHAR2 > Ｚ (AL32UTF8, control)	[5] 
+pushdown:    NVARCHAR2 IN, compacted to range	 
+no pushdown: NVARCHAR2 IN, compacted to range	[4, 5] 
+TableScan[table = a7_ora:a7.a7_city A7.A7_CITY constraint on [N_CITY]
+CREATE TABLE: 3 rows
+[2017-12-07 00:00:00, -2016-12-07 00:00:00, -0001-06-01 00:00:00] 
+c1 = -2016-12-07	[2] 
+c1 < 0001-01-01	[2, 4] 
+Query <query-id> failed: Failed to insert data: ORA-01841: (full) year must be between -4713 and +9999, and not be 0  
+DROP TABLE
+DROP TABLE
+DROP CATALOG
+a7-oracle
+exit=0

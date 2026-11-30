@@ -1,0 +1,71 @@
+8d5996516d73c26ea819251b49201438e2ecc22d207f9a29066273d4aca4df6c
+CREATE CATALOG
+CREATE SCHEMA
+CREATE TABLE
+INSERT: 4 rows
+CREATE TABLE
+INSERT: 3 rows
+                                                      Query Plan                                                      
+----------------------------------------------------------------------------------------------------------------------
+ Trino version: 484                                                                                                   
+ Fragment 0 [SOURCE]                                                                                                  
+     Output layout: [c_int]                                                                                           
+     Output partitioning: SINGLE []                                                                                   
+     Output[columnNames = [c_int]]                                                                                    
+     │   Layout: [c_int:integer]                                                                                      
+     │   Estimates: {rows: ? (?), cpu: 0, memory: 0B, network: 0B}                                                    
+     └─ TableScan[table = a7_pg:a7_s.a7_nan postgres.a7_s.a7_nan constraint on [c_real] columns=[c_int:integer:int4]] 
+            Layout: [c_int:integer]                                                                                   
+            Estimates: {rows: ? (?), cpu: ?, memory: 0B, network: 0B}                                                 
+            c_int := c_int:integer:int4                                                                               
+                                                                                                                      
+                                                                                                                      
+(1 row)
+    m     | ids 
+----------+-----
+ pushdown | [1] 
+(1 row)
+    m     |    ids    
+----------+-----------
+ pushdown | [1, 2, 4] 
+(1 row)
+    m     |  ids   
+----------+--------
+ pushdown | [1, 4] 
+(1 row)
+    m     | ids 
+----------+-----
+ pushdown | [1] 
+(1 row)
+    m     |  ids   
+----------+--------
+ pushdown | [2, 3] 
+(1 row)
+SET SESSION
+      m      | ids  
+-------------+------
+ no pushdown | NULL 
+(1 row)
+      m      |  ids   
+-------------+--------
+ no pushdown | [2, 4] 
+(1 row)
+      m      | ids 
+-------------+-----
+ no pushdown | [4] 
+(1 row)
+      m      | ids  
+-------------+------
+ no pushdown | NULL 
+(1 row)
+      m      | ids 
+-------------+-----
+ no pushdown | [3] 
+(1 row)
+RESET SESSION
+DROP TABLE
+DROP TABLE
+DROP SCHEMA
+DROP CATALOG
+a7-pg
+exit=0

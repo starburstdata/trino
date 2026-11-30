@@ -1,0 +1,29 @@
+-- part (WITH (partitioning = ARRAY['dt']))
+S2: MERGE: 1 row
+S1: MERGE: 1 row
+  id  |     v     | dt 
+------+-----------+----
+ 6001 | from-slow | d1 
+ 6001 | from-fast | d2 
+(2 rows)
+ operation | added_files | total_records 
+-----------+-------------+---------------
+ append    | false       | 0             
+ append    | true        | 1             
+ append    | true        | 2             
+ append    | true        | 3             
+(4 rows)
+-- unpart ()
+S2: MERGE: 1 row
+S1: Query <query-id> failed: Failed to commit the transaction during write: Found conflicting files that can contain records matching ref(name="id") in (6001): [local:///data/iceberg/a5_s31072/unpart-0e99d9f63277453999837670dbcc2c19/data/<query-id>-5bfc38c2-f15f-4607-bd65-457d9161fd90.parquet]
+  id  |     v     | dt 
+------+-----------+----
+ 6001 | from-fast | d2 
+(1 row)
+ operation | added_files | total_records 
+-----------+-------------+---------------
+ append    | false       | 0             
+ append    | true        | 1             
+ append    | true        | 2             
+(3 rows)
+exit=0

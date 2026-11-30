@@ -1,0 +1,18 @@
+b35fbe0adc80d32012587f8e3ae45f00527e75cdf03e7e2bb4e3c01d41a64595
+CREATE COLLATION
+CREATE SCHEMA
+CREATE TABLE
+INSERT 0 5
+CREATE CATALOG
+pushdown:    LIKE	[1, 2, 3, 4] 
+no pushdown: LIKE	[4] 
+pushdown:    LIKE ESCAPE	[1, 2, 3, 4] 
+no pushdown: LIKE ESCAPE	[4] 
+pushdown:    =	[1, 2, 3, 4] 
+no pushdown: =	[4] 
+pushdown:    IN	[1, 2, 3, 4] 
+no pushdown: IN	[4] 
+TableScan[table = a7_pg:a7_s.a7_ci postgres.a7_s.a7_ci constraints=[ParameterizedExpression[expression=(""v"") LIKE (?), parameters=[QueryParameter{jdbcType=Optional.empty, type=varchar(5), value=Optional[Slice{base=[B@2283d6fc, baseOffset=0, length=5}]
+DROP CATALOG
+a7-pg
+exit=0

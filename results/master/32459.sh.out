@@ -1,0 +1,29 @@
+CREATE CATALOG
+trino> SELECT k, v FROM a8_mongo.a8_db.a8_t32459 WHERE v = 'a' ORDER BY k
+ k | v 
+---+---
+ 1 | a 
+(1 row)
+trino> DELETE FROM a8_mongo.a8_db.a8_t32459 WHERE v = 'a'
+DELETE: 2 rows
+trino> SELECT k, v FROM a8_mongo.a8_db.a8_t32459 ORDER BY k
+ k | v 
+---+---
+ 3 | b 
+(1 row)
+trino> SELECT k, v FROM a8_mongo.a8_db.a8_t32459 WHERE v <> 'a' ORDER BY k
+ k | v 
+---+---
+ 2 | A 
+ 3 | b 
+(2 rows)
+trino> DELETE FROM a8_mongo.a8_db.a8_t32459 WHERE v <> 'a'
+DELETE: 1 row
+trino> SELECT k, v FROM a8_mongo.a8_db.a8_t32459 ORDER BY k
+ k | v 
+---+---
+ 1 | a 
+ 2 | A 
+(2 rows)
+DROP CATALOG
+exit=0

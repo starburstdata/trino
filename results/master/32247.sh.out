@@ -1,0 +1,58 @@
+store: docker.elastic.co/elasticsearch/elasticsearch:8.11.3     "number" : "8.11.3",
+CREATE CATALOG
+Q: SELECT array_agg(k ORDER BY k) FROM a8_es.default.a8_like WHERE k LIKE 'a\\%' ESCAPE '\'
+  allow_pushdown_into_connectors=true: [a\%] 
+  allow_pushdown_into_connectors=false: [a\%, a\b] 
+Q: SELECT array_agg(k ORDER BY k) FROM a8_es.default.a8_like WHERE k LIKE 'a\\_' ESCAPE '\'
+  allow_pushdown_into_connectors=true:  
+  allow_pushdown_into_connectors=false: [a\%, a\b] 
+Q: SELECT array_agg(k ORDER BY k) FROM a8_es.default.a8_like WHERE k LIKE 'a\\b%' ESCAPE '\'
+  allow_pushdown_into_connectors=true: Query <query-id> failed: Escape character must be followed by '%', '_' or the escape character itself  
+  allow_pushdown_into_connectors=false: [a\b] 
+Q: SELECT array_agg(k ORDER BY k) FROM a8_es.default.a8_like WHERE k LIKE 'a\%' ESCAPE '#'
+  allow_pushdown_into_connectors=true: [a\%, a\b] 
+  allow_pushdown_into_connectors=false: [a\%, a\b] 
+Q: SELECT array_agg(k ORDER BY k) FROM a8_es.default.a8_like WHERE k LIKE 'a\%'
+  allow_pushdown_into_connectors=true: [a\%, a\b] 
+  allow_pushdown_into_connectors=false: [a\%, a\b] 
+  plan: └─ TableScan[table = a8_es:SCAN:a8_like(regexes=[k:a\\%])]
+DROP CATALOG
+store: docker.elastic.co/elasticsearch/elasticsearch:7.17.27     "number" : "7.17.27",
+CREATE CATALOG
+Q: SELECT array_agg(k ORDER BY k) FROM a8_es.default.a8_like WHERE k LIKE 'a\\%' ESCAPE '\'
+  allow_pushdown_into_connectors=true: [a\%] 
+  allow_pushdown_into_connectors=false: [a\%, a\b] 
+Q: SELECT array_agg(k ORDER BY k) FROM a8_es.default.a8_like WHERE k LIKE 'a\\_' ESCAPE '\'
+  allow_pushdown_into_connectors=true:  
+  allow_pushdown_into_connectors=false: [a\%, a\b] 
+Q: SELECT array_agg(k ORDER BY k) FROM a8_es.default.a8_like WHERE k LIKE 'a\\b%' ESCAPE '\'
+  allow_pushdown_into_connectors=true: Query <query-id> failed: Escape character must be followed by '%', '_' or the escape character itself  
+  allow_pushdown_into_connectors=false: [a\b] 
+Q: SELECT array_agg(k ORDER BY k) FROM a8_es.default.a8_like WHERE k LIKE 'a\%' ESCAPE '#'
+  allow_pushdown_into_connectors=true: [a\%, a\b] 
+  allow_pushdown_into_connectors=false: [a\%, a\b] 
+Q: SELECT array_agg(k ORDER BY k) FROM a8_es.default.a8_like WHERE k LIKE 'a\%'
+  allow_pushdown_into_connectors=true: [a\%, a\b] 
+  allow_pushdown_into_connectors=false: [a\%, a\b] 
+  plan: └─ TableScan[table = a8_es:SCAN:a8_like(regexes=[k:a\\%])]
+DROP CATALOG
+store: opensearchproject/opensearch:2.19.4     "number" : "2.19.4",
+CREATE CATALOG
+Q: SELECT array_agg(k ORDER BY k) FROM a8_os.default.a8_like WHERE k LIKE 'a\\%' ESCAPE '\'
+  allow_pushdown_into_connectors=true: [a\%] 
+  allow_pushdown_into_connectors=false: [a\%, a\b] 
+Q: SELECT array_agg(k ORDER BY k) FROM a8_os.default.a8_like WHERE k LIKE 'a\\_' ESCAPE '\'
+  allow_pushdown_into_connectors=true:  
+  allow_pushdown_into_connectors=false: [a\%, a\b] 
+Q: SELECT array_agg(k ORDER BY k) FROM a8_os.default.a8_like WHERE k LIKE 'a\\b%' ESCAPE '\'
+  allow_pushdown_into_connectors=true: Query <query-id> failed: Escape character must be followed by '%', '_' or the escape character itself  
+  allow_pushdown_into_connectors=false: [a\b] 
+Q: SELECT array_agg(k ORDER BY k) FROM a8_os.default.a8_like WHERE k LIKE 'a\%' ESCAPE '#'
+  allow_pushdown_into_connectors=true: [a\%, a\b] 
+  allow_pushdown_into_connectors=false: [a\%, a\b] 
+Q: SELECT array_agg(k ORDER BY k) FROM a8_os.default.a8_like WHERE k LIKE 'a\%'
+  allow_pushdown_into_connectors=true: [a\%, a\b] 
+  allow_pushdown_into_connectors=false: [a\%, a\b] 
+  plan: └─ TableScan[table = a8_os:SCAN:a8_like(regexes=[k:a\\%])]
+DROP CATALOG
+exit=0

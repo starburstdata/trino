@@ -1,0 +1,47 @@
+CREATE SCHEMA
+CREATE TABLE: 2 rows
+CREATE TABLE: 2 rows
+ id |  k   | $bucket 
+----+------+---------
+  1 | -0.0 |      12 
+  2 |  0.0 |      11 
+(2 rows)
+ id 
+----
+  2 
+(1 row)
+ id 
+----
+  1 
+(1 row)
+ id 
+----
+  2 
+(1 row)
+ id 
+----
+  1 
+  2 
+(2 rows)
+SET SESSION
+SET SESSION
+SET SESSION
+ id | id 
+----+----
+  1 | 11 
+  1 | 12 
+  2 | 11 
+  2 | 12 
+(4 rows)
+SET SESSION
+ id | id 
+----+----
+  1 | 11 
+  1 | 12 
+  2 | 11 
+  2 | 12 
+(4 rows)
+DROP TABLE
+DROP TABLE
+DROP SCHEMA
+exit=0

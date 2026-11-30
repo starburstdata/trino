@@ -1,0 +1,19 @@
+CREATE SCHEMA
+CREATE TABLE: 3 rows
+CREATE TABLE: 1 row
+DELETE: 1 row
+DELETE: 1 row
+INSERT: 1 row
+== a4_16433_del_subq (<query-id>)
+inputs: [('iceberg', 'a4_s16433', 'x'), ('iceberg', 'a4_s16433', 'y')]
+output: ('iceberg', 'a4_s16433', 'x')
+== a4_16433_del_simple (<query-id>)
+inputs: [('iceberg', 'a4_s16433', 'x')]
+output: ('iceberg', 'a4_s16433', 'x')
+== a4_16433_insert (<query-id>)
+inputs: [('iceberg', 'a4_s16433', 'y')]
+output: ('iceberg', 'a4_s16433', 'x')
+DROP TABLE
+DROP TABLE
+DROP SCHEMA
+exit=0

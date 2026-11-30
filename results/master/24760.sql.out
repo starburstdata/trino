@@ -1,0 +1,29 @@
+  eq  | in_list | in_subquery | eq_any_subquery | ne_all_subquery | not_in_subquery 
+------+---------+-------------+-----------------+-----------------+-----------------
+ NULL | NULL    | true        | true            | false           | false           
+(1 row)
+ row_eq | row_in_list | row_in_subquery 
+--------+-------------+-----------------
+ NULL   | NULL        | true            
+(1 row)
+ x 
+---
+(0 rows)
+   x    | not_in_subq 
+--------+-------------
+ [NULL] | false       
+ [1]    | true        
+(2 rows)
+ x 
+---
+(0 rows)
+   form   |  x  
+----------+-----
+ subquery | [1] 
+(1 row)
+   x    | in_subq 
+--------+---------
+ [NULL] | true    
+ [1]    | false   
+(2 rows)
+exit=0

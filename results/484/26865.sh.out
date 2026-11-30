@@ -1,0 +1,17 @@
+-- Hive:
+-- ORC footer:
+-- Trino 484:
+Query <query-id> failed: line 1:32: Table 'a6_hmsh.a6_h26865.t' does not exist
+LINE 1: SELECT date_col, tmst_col FROM a6_hmsh.a6_h26865.t ORDER BY tmst_col
+                                       ^
+
+Query <query-id> failed: line 1:148: Table 'a6_hmsh.a6_h26865.t' does not exist
+LINE 1: SELECT count(*) FILTER (WHERE date_col = DATE '0001-01-01') eq_0001_01_01, count(*) FILTER (WHERE date_col = DATE '1582-10-04') eq_1582_10_04 FROM a6_hmsh.a6_h26865.t
+                                                                                                                                                           ^
+
+Query <query-id> failed: line 1:1: Table 'a6_hmsh.a6_h26865.t' does not exist
+LINE 1: DROP TABLE a6_hmsh.a6_h26865.t
+        ^
+
+DROP SCHEMA
+exit=0

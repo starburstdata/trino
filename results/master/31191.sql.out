@@ -1,0 +1,50 @@
+           t            | cnt 
+------------------------+-----
+ r1_array_bigint_double |   1 
+(1 row)
+     t      | cnt 
+------------+-----
+ r1_control |   1 
+(1 row)
+    t    | cnt 
+---------+-----
+ r1b_row |   1 
+(1 row)
+      t      | cnt 
+-------------+-----
+ r1b_control |   1 
+(1 row)
+           t           | cnt 
+-----------------------+-----
+ r2_array_char_varchar |   0 
+(1 row)
+     t      | cnt 
+------------+-----
+ r2_control |   0 
+(1 row)
+   t    | cnt 
+--------+-----
+ r3_map |   1 
+(1 row)
+     t      | cnt 
+------------+-----
+ r3_control |   1 
+(1 row)
+CREATE SCHEMA
+CREATE TABLE
+INSERT: 2 rows
+CREATE TABLE: 1 row
+ id |         casted         | eq_rule | eq_ctrl 
+----+------------------------+---------+---------
+  1 | [9.007199254740992E15] | true    | true    
+  2 | [9.007199254740992E15] | true    | true    
+(2 rows)
+           k            |        sub         
+------------------------+--------------------
+ [9.007199254740992E15] | [9007199254740993] 
+ [9.007199254740992E15] | [9007199254740992] 
+(2 rows)
+DROP TABLE
+DROP TABLE
+DROP SCHEMA
+exit=0

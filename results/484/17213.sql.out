@@ -1,0 +1,27 @@
+ orderkey | in_list |  e00  |  e11  
+----------+---------+-------+-------
+        2 | NULL    | false | false 
+(1 row)
+ q7798 
+-------
+ false 
+(1 row)
+ q7809 
+-------
+ false 
+(1 row)
+ q17208 
+--------
+ true   
+(1 row)
+ q17209 
+--------
+ false  
+(1 row)
+ filtering_ok 
+--------------
+            0 
+(1 row)
+Query <query-id> failed: result is null
+
+exit=1

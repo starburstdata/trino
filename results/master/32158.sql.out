@@ -1,0 +1,33 @@
+CREATE SCHEMA
+CREATE TABLE
+INSERT: 1 row
+ADD COLUMN
+ADD COLUMN
+ id | nested_active | active_top 
+----+---------------+------------
+  1 | NULL          | true       
+(1 row)
+                                    Create Table                                    
+------------------------------------------------------------------------------------
+ CREATE TABLE iceberg.a5_s32158.t (                                                 
+    id integer,                                                                     
+    info ROW(name varchar, age integer, active boolean),                            
+    active_top boolean DEFAULT true                                                 
+ )                                                                                  
+ WITH (                                                                             
+    format = 'PARQUET',                                                             
+    format_version = 3,                                                             
+    location = 'local:///data/iceberg/a5_s32158/t-bec9e534b2464d6482a93e3d8b2c9da4' 
+ )                                                                                  
+(1 row)
+INSERT: 1 row
+INSERT: 1 row
+ id |               info                | active_top 
+----+-----------------------------------+------------
+  1 | {name=Alice, age=30, active=NULL} | true       
+  2 | {name=Bob, age=40, active=NULL}   | true       
+  3 | NULL                              | true       
+(3 rows)
+DROP TABLE
+DROP SCHEMA
+exit=0

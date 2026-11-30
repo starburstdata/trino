@@ -1,0 +1,27 @@
+>> SELECT array_distinct(ARRAY[ROW(1, NULL), ROW(1, NULL)]) AS d_row, array_distinct(ARRAY[ARRAY[NULL], ARRAY[NULL]]) AS d_arr, array_distinct(ARRAY[nan(), nan()]) AS d_nan, array_distinct(ARRAY[NULL, NULL]) AS d_null
+    d_row    |  d_arr   | d_nan | d_null 
+ [{1, NULL}] | [[NULL]] | [NaN] | [NULL] 
+>> SELECT array_union(ARRAY[ROW(1, NULL)], ARRAY[ROW(1, NULL)]) AS u_row, array_union(ARRAY[nan()], ARRAY[nan()]) AS u_nan, array_except(ARRAY[ROW(1, NULL)], ARRAY[ROW(1, NULL)]) AS e_row, array_except(ARRAY[nan()], ARRAY[nan()]) AS e_nan, array_intersect(ARRAY[ROW(1, NULL)], ARRAY[ROW(1, NULL)]) AS i_row, array_intersect(ARRAY[nan()], ARRAY[nan()]) AS i_nan
+    u_row    | u_nan | e_row | e_nan |    i_row    | i_nan 
+ [{1, NULL}] | [NaN] | []    | []    | [{1, NULL}] | [NaN] 
+>> SELECT arrays_overlap(ARRAY[ROW(1, NULL)], ARRAY[ROW(1, NULL)]) AS o_row, arrays_overlap(ARRAY[nan()], ARRAY[nan()]) AS o_nan, arrays_overlap(ARRAY[1, NULL], ARRAY[NULL]) AS o_null_documented
+ o_row | o_nan | o_null_documented 
+ true  | true  | NULL              
+>> SELECT map_concat(MAP(ARRAY[nan()], ARRAY[1]), MAP(ARRAY[nan()], ARRAY[2])) AS map_concat_nan, multimap_from_entries(ARRAY[ROW(nan(), 1), ROW(nan(), 2)]) AS mm_entries_nan
+ map_concat_nan | mm_entries_nan 
+ {NaN=2}        | {NaN=[1, 2]}   
+>> SELECT map_from_entries(ARRAY[ROW(nan(), 1), ROW(nan(), 2)])
+Query <query-id> failed: Duplicate map keys (NaN) are not allowed
+>> SELECT multimap_agg(k, v) AS mm_agg_nan FROM (VALUES (nan(), 1), (nan(), 2)) t(k, v)
+  mm_agg_nan  
+ {NaN=[1, 2]} 
+>> SELECT CAST(MAP(ARRAY[1.1e0, 1.2e0], ARRAY[1, 2]) AS map(integer, integer))
+Query <query-id> failed: duplicate keys
+>> SELECT contains(ARRAY[nan()], nan()) AS contains_nan, array_position(ARRAY[1e0, nan()], nan()) AS pos_nan, nan() = nan() AS nan_eq, nan() IN (nan()) AS nan_in
+ contains_nan | pos_nan | nan_eq | nan_in 
+ false        |       0 | false  | false  
+>> SELECT array_position(ARRAY[ROW(1, NULL)], ROW(1, NULL))
+Query <query-id> failed: array_position does not support arrays with elements that are null or contain null
+>> SELECT contains(ARRAY[ROW(1, NULL)], ROW(1, NULL))
+Query <query-id> failed: contains does not support arrays with elements that are null or contain null
+exit=0

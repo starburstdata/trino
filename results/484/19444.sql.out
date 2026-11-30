@@ -1,0 +1,11 @@
+ all_null_is_null | typed_all_null_is_null | some_null_is_null | some_null_is_not_null | all_null_is_not_null | null_row_is_null 
+------------------+------------------------+-------------------+-----------------------+----------------------+------------------
+ false            | false                  | false             | true                  | true                 | true             
+(1 row)
+        r         | is_null | is_not_null 
+------------------+---------+-------------
+ {a=NULL, b=NULL} | false   | true        
+ {a=1, b=NULL}    | false   | true        
+ NULL             | true    | false       
+(3 rows)
+exit=0

@@ -1,0 +1,27 @@
+ first_name | age | _change_type | _commit_version 
+------------+-----+--------------+-----------------
+ Bobby      |  25 | insert       |               6 
+ Bobby      |  25 | insert       |               6 
+ Jimmy      |  29 | insert       |               6 
+ Jimmy      |  29 | insert       |               6 
+(4 rows)
+ _commit_version |   _change_type   | _col2 
+-----------------+------------------+-------
+               0 | insert           |     3 
+               1 | delete           |     1 
+               2 | insert           |     1 
+               2 | update_postimage |     2 
+               2 | update_preimage  |     2 
+               4 | delete           |     1 
+               5 | insert           |     1 
+               5 | update_postimage |     2 
+               5 | update_preimage  |     2 
+               6 | insert           |     4 
+               7 | insert           |     3 
+               8 | update_postimage |     2 
+               8 | update_preimage  |     2 
+               9 | insert           |     3 
+              10 | update_postimage |     2 
+              10 | update_preimage  |     2 
+(16 rows)
+exit=0

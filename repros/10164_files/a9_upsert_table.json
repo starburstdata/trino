@@ -1,0 +1,14 @@
+{"tableName":"a9_upsert","tableType":"REALTIME",
+ "segmentsConfig":{"timeColumnName":"ts","replication":"1","retentionTimeUnit":"DAYS","retentionTimeValue":"1"},
+ "tenants":{},
+ "tableIndexConfig":{"loadOnHeap":false,"streamConfigs":{
+   "streamType":"kafka","stream.kafka.topic.name":"a9_upsert_topic",
+   "stream.kafka.decoder.class.name":"org.apache.pinot.plugin.stream.kafka.KafkaJSONMessageDecoder",
+   "stream.kafka.consumer.factory.class.name":"org.apache.pinot.plugin.stream.kafka20.KafkaConsumerFactory",
+   "stream.kafka.broker.list":"localhost:19092",
+   "stream.kafka.consumer.prop.auto.offset.reset":"smallest",
+   "realtime.segment.flush.threshold.rows":"2000",
+   "realtime.segment.flush.threshold.time":"1h"}},
+ "routing":{"instanceSelectorType":"strictReplicaGroup"},
+ "upsertConfig":{"mode":"FULL"},
+ "metadata":{}}

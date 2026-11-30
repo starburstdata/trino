@@ -1,0 +1,10 @@
+CREATE CATALOG
+--execute SELECT count(*) FROM (SELECT teamid, count(*) AS cnt FROM a9_pinot.default.baseballstats GROUP BY teamid) t -> "149" 
+--execute SELECT count(*) FROM (SELECT teamid, count(*) AS cnt FROM a9_pinot.default.baseballstats GROUP BY teamid ORDER BY teamid) t ->  "149" 
+--execute WITH t AS (SELECT teamid, count(*) AS cnt FROM a9_pinot.default.baseballstats GROUP BY teamid ORDER BY teamid) SELECT count(*) FROM t ->  "149" 
+--execute SELECT sum(cnt), count(*) FROM (SELECT teamid, count(*) AS cnt FROM a9_pinot.default.baseballstats GROUP BY teamid) t -> "97889","149" 
+--execute SELECT count(*) FROM (SELECT teamid, league, count(*) AS cnt FROM a9_pinot.default.baseballstats GROUP BY teamid, league) t -> "150" 
+--execute SELECT count(*) FROM (SELECT teamid, count(*) c FROM a9_pinot.default.baseballstats GROUP BY teamid HAVING count(*) > 1000) t -> "32" 
+--session a9_pinot.aggregation_pushdown_enabled=false --execute SELECT count(*) FROM (SELECT teamid, count(*) FROM a9_pinot.default.baseballstats GROUP BY teamid) UNION ALL SELECT count(*) FROM (SELECT teamid, league FROM a9_pinot.default.baseballstats GROUP BY teamid, league) UNION ALL SELECT count(*) FROM (SELECT teamid FROM a9_pinot.default.baseballstats GROUP BY teamid HAVING count(*) > 1000) -> "149" "32" "150" 
+DROP CATALOG
+exit=0

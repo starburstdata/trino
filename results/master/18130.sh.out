@@ -1,0 +1,21 @@
+CREATE CATALOG
+trino> CREATE SCHEMA IF NOT EXISTS a8_mongo.a8_db
+CREATE SCHEMA
+trino> CREATE TABLE a8_mongo.a8_db.a8_t18130 (id INT, genre VARCHAR, class VARCHAR)
+CREATE TABLE
+trino> INSERT INTO a8_mongo.a8_db.a8_t18130 VALUES (1, 'Male', 'A'), (2, 'Female', 'B'), (3, 'Female', NULL), (4, NULL, 'B')
+INSERT: 4 rows
+trino> SELECT * FROM a8_mongo.a8_db.a8_t18130 WHERE (genre IS NULL OR genre IN ('Female')) AND (class IS NULL OR class IN ('A')) ORDER BY id
+ id | genre  | class 
+----+--------+-------
+  3 | Female | NULL  
+(1 row)
+trino> SET SESSION allow_pushdown_into_connectors = false; SELECT * FROM a8_mongo.a8_db.a8_t18130 WHERE (genre IS NULL OR genre IN ('Female')) AND (class IS NULL OR class IN ('A')) ORDER BY id
+SET SESSION
+ id | genre  | class 
+----+--------+-------
+  3 | Female | NULL  
+(1 row)
+     TableScan[table = a8_mongo:a8_db.a8_t18130 constraint on [class, genre] columns=[id:integer, genre:varchar, class:varchar]] 
+DROP CATALOG
+exit=0

@@ -1,0 +1,55 @@
+CREATE SCHEMA
+CREATE TABLE
+INSERT: 3 rows
+CREATE TABLE
+INSERT: 1 row
+SET SESSION
+ id | c2v_a | c2v_a_pad |  v2c  
+----+-------+-----------+-------
+  1 | false | true      | true  
+  2 | false | true      | true  
+  3 | false | false     | false 
+(3 rows)
+ id | arr_eq_rule | a_as_char 
+----+-------------+-----------
+  1 | false       | [a  ]     
+  2 | false       | [a  ]     
+  3 | false       | [b  ]     
+(3 rows)
+ id | arr_eq_control 
+----+----------------
+  1 | true           
+  2 | true           
+  3 | false          
+(3 rows)
+                                                                                Query Plan                                                                                
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Trino version: 484                                                                                                                                                       
+ Fragment 0 [SOURCE]                                                                                                                                                      
+     Output layout: [id]                                                                                                                                                  
+     Output partitioning: SINGLE []                                                                                                                                       
+     Output[columnNames = [id]]                                                                                                                                           
+     │   Layout: [id:integer]                                                                                                                                             
+     │   Estimates: {rows: ? (?), cpu: 0, memory: 0B, network: 0B}                                                                                                        
+     └─ ScanFilterProject[table = memory:a4_s30779.va, filterPredicate = (a = array(varchar(3)) '[a  ]')]                                                                 
+            Layout: [id:integer]                                                                                                                                          
+            Estimates: {rows: 3 (15B), cpu: 180, memory: 0B, network: 0B}/{rows: ? (?), cpu: 180, memory: 0B, network: 0B}/{rows: ? (?), cpu: ?, memory: 0B, network: 0B} 
+            a := a:array(varchar(3))                                                                                                                                      
+            id := id:integer                                                                                                                                              
+                                                                                                                                                                          
+                                                                                                                                                                          
+(1 row)
+  k  | sub 
+-----+-----
+ a   | a   
+ a   | a   
+(2 rows)
+RESET SESSION
+  k  | sub 
+-----+-----
+ a   | a   
+(1 row)
+DROP TABLE
+DROP TABLE
+DROP SCHEMA
+exit=0
